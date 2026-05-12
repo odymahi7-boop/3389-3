@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LSMAX - Premium Financial Information Consulting</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        /* 调整配色为深蓝、灰、白搭配 */
+        :root {
+            --black: #12192c; /* 深蓝黑色 */
+            --deep-blue: #0f3460; /* 主深蓝 */
+            --mid-blue: #1a508b; /* 中深蓝 */
+            --gradient: linear-gradient(135deg, #0f3460 0%, #1a508b 50%, #12192c 100%); /* 深蓝渐变 */
+            --white: #ffffff;
+            --light-gray: #e6e9ed; /* 浅灰 */
+            --mid-gray: #95a5a6; /* 中灰 */
+            --dark-gray: #2c3e50; /* 深灰 */
+        }
+
+        body {
+            background-color: var(--black);
+            color: var(--white);
+            overflow-x: hidden;
+        }
+
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(18, 25, 44, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 2rem;
+            border-bottom: 1px solid rgba(26, 80, 139, 0.3);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--light-gray);
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.8rem;
+            color: var(--white);
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8rem 2rem 4rem;
+            background: radial-gradient(circle at center, rgba(15, 52, 96, 0.3) 0%, var(--black) 70%);
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+        }
+
+        .hero h1 {
+            font-size: 3.8rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: var(--light-gray);
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-highlights {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .hero-highlight {
+            background: var(--dark-gray);
+            padding: 1.5rem 2rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--mid-blue);
+            min-width: 250px;
+            text-align: left;
+        }
+
+        .hero-highlight h4 {
+            color: var(--white);
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-highlight p {
+            font-size: 0.95rem;
+            margin: 0;
+            color: var(--mid-gray);
+        }
+
+        .hero-img {
+            width: 100%;
+            max-width: 900px;
+            height: 450px;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 15px 40px rgba(26, 80, 139, 0.4);
+            margin: 2rem auto;
+            background: url('https://drive.google.com/file/d/1yn_q_bQ6W7OROSf-AVuGZDvDw0TGj4as/view?usp=drive_link') center/cover no-repeat;
+        }
+
+        /* Section General Style */
+        .section {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 6rem 2rem;
+        }
+
+        .section-title {
+            font-size: 2.8rem;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: var(--mid-gray);
+            max-width: 800px;
+            margin: 0 auto 4rem;
+            line-height: 1.6;
+        }
+
+        /* About Section */
+        .about-content {
+            display: flex;
+            gap: 4rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-text p {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: var(--light-gray);
+            margin-bottom: 2rem;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .about-feature {
+            background: var(--dark-gray);
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .about-feature i {
+            font-size: 1.8rem;
+            color: var(--mid-blue);
+            margin-bottom: 1rem;
+        }
+
+        .about-feature h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: var(--white);
+        }
+
+        .about-feature p {
+            font-size: 0.95rem;
+            color: var(--mid-gray);
+            margin: 0;
+        }
+
+        .about-img {
+            flex: 1;
+            min-width: 300px;
+            height: 500px;
+            border-radius: 12px;
+            background: url('https://drive.google.com/file/d/1yn_q_bQ6W7OROSf-AVuGZDvDw0TGj4as/view?usp=drive_link') center/cover no-repeat;
+            box-shadow: 0 15px 40px rgba(26, 80, 139, 0.4);
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+        }
+
+        .service-card {
+            background: var(--dark-gray);
+            padding: 3rem;
+            border-radius: 12px;
+            border: 1px solid rgba(26, 80, 139, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(26, 80, 139, 0.3);
+            border-color: var(--mid-blue);
+        }
+
+        .service-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 1.2rem;
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .service-card h3 i {
+            color: var(--mid-blue);
+            font-size: 1.8rem;
+        }
+
+        .service-card .service-desc {
+            color: var(--light-gray);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            flex: 1;
+        }
+
+        .service-card .service-benefits {
+            margin-top: 1rem;
+        }
+
+        .service-card .service-benefit {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.8rem;
+            margin-bottom: 0.8rem;
+            color: var(--mid-gray);
+        }
+
+        .service-card .service-benefit i {
+            color: var(--mid-blue);
+            margin-top: 0.3rem;
+            font-size: 0.9rem;
+        }
+
+        .service-img {
+            width: 100%;
+            height: 220px;
+            border-radius: 8px;
+            margin-bottom: 1.8rem;
+            background: url('https://drive.google.com/file/d/1yn_q_bQ6W7OROSf-AVuGZDvDw0TGj4as/view?usp=drive_link') center/cover no-repeat;
+        }
+
+        /* Client Testimonials */
+        .testimonials {
+            background: var(--dark-gray);
+            padding: 6rem 2rem;
+            margin: 4rem 0;
+            border-radius: 12px;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .testimonial-card {
+            background: var(--black);
+            padding: 2rem;
+            border-radius: 8px;
+            border-left: 3px solid var(--mid-blue);
+        }
+
+        .testimonial-card .testimonial-text {
+            font-style: italic;
+            color: var(--light-gray);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .testimonial-card .testimonial-text::before {
+            content: '"';
+            position: absolute;
+            left: 0;
+            top: 0;
+            font-size: 2rem;
+            color: var(--mid-blue);
+            opacity: 0.5;
+        }
+
+        .testimonial-card .client-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .testimonial-card .client-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--mid-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--white);
+        }
+
+        .testimonial-card .client-details h5 {
+            font-size: 1.1rem;
+            color: var(--white);
+            margin-bottom: 0.2rem;
+        }
+
+        .testimonial-card .client-details p {
+            font-size: 0.9rem;
+            color: var(--mid-gray);
+        }
+
+        /* Contact Section */
+        .contact-container {
+            display: flex;
+            gap: 4rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-info {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .contact-item {
+            margin-bottom: 2.5rem;
+            background: var(--dark-gray);
+            padding: 1.8rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--mid-blue);
+        }
+
+        .contact-item h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.8rem;
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .contact-item h3 i {
+            color: var(--mid-blue);
+        }
+
+        .contact-item p {
+            color: var(--light-gray);
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .contact-form {
+            flex: 1;
+            min-width: 300px;
+            background: var(--dark-gray);
+            padding: 3rem;
+            border-radius: 12px;
+            border: 1px solid rgba(26, 80, 139, 0.2);
+        }
+
+        .form-group {
+            margin-bottom: 1.8rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.8rem;
+            color: var(--light-gray);
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1.1rem;
+            background: var(--black);
+            border: 1px solid rgba(26, 80, 139, 0.3);
+            border-radius: 8px;
+            color: var(--white);
+            font-size: 1rem;
+            outline: none;
+            transition: border 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--mid-blue);
+            box-shadow: 0 0 0 2px rgba(26, 80, 139, 0.2);
+        }
+
+        .form-group textarea {
+            min-height: 180px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1.2rem;
+            background: var(--gradient);
+            border: none;
+            border-radius: 8px;
+            color: var(--white);
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 15px rgba(26, 80, 139, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-gray);
+            padding: 4rem 2rem 2rem;
+            text-align: center;
+            border-top: 1px solid rgba(26, 80, 139, 0.3);
+        }
+
+        .footer-top {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 3rem;
+            max-width: 1400px;
+            margin: 0 auto 3rem;
+            text-align: left;
+        }
+
+        .footer-col {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .footer-col h4 {
+            font-size: 1.3rem;
+            color: var(--white);
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.8rem;
+        }
+
+        .footer-col h4::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--mid-blue);
+        }
+
+        .footer-col p {
+            color: var(--mid-gray);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-col ul li a {
+            color: var(--mid-gray);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-col ul li a i {
+            color: var(--mid-blue);
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--white);
+            padding-left: 0.5rem;
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--mid-gray);
+            font-size: 0.95rem;
+        }
+
+        /* Success Message */
+        .success-message {
+            display: none;
+            background: var(--deep-blue);
+            color: white;
+            padding: 1.2rem;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 1rem;
+            border-left: 4px solid var(--white);
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 992px) {
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                flex-direction: column;
+                background: rgba(18, 25, 44, 0.98);
+                width: 100%;
+                height: calc(100vh - 70px);
+                padding: 2rem;
+                transition: left 0.3s ease;
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+
+            .section-title {
+                font-size: 2.2rem;
+            }
+
+            .services-grid {
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero-img {
+                height: 300px;
+            }
+
+            .hero-highlights {
+                gap: 1.5rem;
+            }
+
+            .hero-highlight {
+                min-width: 100%;
+            }
+
+            .about-content {
+                gap: 2rem;
+            }
+
+            .contact-container {
+                gap: 2rem;
+            }
+
+            .footer-top {
+                gap: 2rem;
+            }
+        }
+    </style>
+    <!-- 引入图标库增强视觉效果 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">LSMAX</div>
+            <button class="mobile-menu-btn" id="menuBtn"><i class="fas fa-bars"></i></button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#testimonials">Testimonials</a></li>
+                <li><a href="#contact">Contact Us</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section (Home) -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>LSMAX - Premium Financial Information Consulting</h1>
+            <p>We deliver strategic financial insights and tailored advisory services to empower individuals and businesses to achieve sustainable financial success. With a focus on precision, transparency, and long-term growth, our team of experts navigates complex financial landscapes to deliver results that matter.</p>
+            
+            <div class="hero-highlights">
+                <div class="hero-highlight">
+                    <h4><i class="fas fa-globe"></i> Global Expertise</h4>
+                    <p>Local insights with international financial perspective</p>
+                </div>
+                <div class="hero-highlight">
+                    <h4><i class="fas fa-shield-alt"></i> Risk Managed</h4>
+                    <p>Strategic planning with comprehensive risk mitigation</p>
+                </div>
+                <div class="hero-highlight">
+                    <h4><i class="fas fa-chart-line"></i> Performance Driven</h4>
+                    <p>Data-backed strategies for optimal financial outcomes</p>
+                </div>
+            </div>
+            
+            <div class="hero-img"></div>
+            
+            <p>Founded in Ripon, England, LSMAX has grown to become a trusted partner for clients across Europe, North America, and Asia, providing bespoke financial solutions that align with your unique goals and market conditions.</p>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section class="section" id="about">
+        <h2 class="section-title">About LSMAX</h2>
+        <p class="section-subtitle">Our mission is to demystify finance and empower our clients with the knowledge, tools, and strategies needed to thrive in today's dynamic economic environment.</p>
+        
+        <div class="about-content">
+            <div class="about-text">
+                <p>Established in 2010, LSMAX began as a boutique financial consulting firm serving local businesses in North Yorkshire. Over the past decade, we have expanded our reach globally while maintaining our commitment to personalized service and exceptional client care.</p>
+                
+                <p>Our team comprises chartered financial analysts, certified financial planners, risk management specialists, and market strategists with an average of 15 years of industry experience. We combine traditional financial wisdom with cutting-edge technology and data analytics to deliver forward-thinking solutions that adapt to evolving market conditions.</p>
+                
+                <p>At LSMAX, we believe that financial success is not a one-size-fits-all proposition. That's why we take the time to understand your unique financial situation, goals, and risk tolerance before developing a customized strategy that aligns with your long-term objectives.</p>
+                
+                <div class="about-features">
+                    <div class="about-feature">
+                        <i class="fas fa-handshake"></i>
+                        <h4>Client-Centric Approach</h4>
+                        <p>Your goals are our priority</p>
+                    </div>
+                    <div class="about-feature">
+                        <i class="fas fa-brain"></i>
+                        <h4>Expert Team</h4>
+                        <p>Industry-leading financial professionals</p>
+                    </div>
+                    <div class="about-feature">
+                        <i class="fas fa-lock"></i>
+                        <h4>Transparent Practices</h4>
+                        <p>Clear communication, no hidden fees</p>
+                    </div>
+                    <div class="about-feature">
+                        <i class="fas fa-rocket"></i>
+                        <h4>Innovation Focused</h4>
+                        <p>Forward-thinking financial strategies</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="about-img"></div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section" id="services">
+        <h2 class="section-title">Our Financial Services</h2>
+        <p class="section-subtitle">Comprehensive financial solutions designed to address your unique challenges and capitalize on opportunities in today's complex financial landscape.</p>
+        
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-img"></div>
+                <h3><i class="fas fa-chart-area"></i> Financial Market Analysis</h3>
+                <p class="service-desc">Our market analysis service provides in-depth insights into global financial markets, including equities, fixed income, commodities, and foreign exchange. We combine quantitative analysis with qualitative research to identify trends, forecast market movements, and uncover investment opportunities that align with your risk profile and investment horizon.</p>
+                <div class="service-benefits">
+                    <div class="service-benefit">
+                        <i class="fas fa-check"></i>
+                        <span>Real-time market monitoring and alerts</span>
+                    </div>
+                    <div class="service-benefit">
+                        <i class="fas fa-check"></i>
+                        <span>Customized market reports tailored to your interests</span>
+                    </div>
+                    <div class="service-benefit">
+                        <i class="fas fa-check"></i>
+                        <span>Expert interpretation of economic indicators and policy changes</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-img"></div>
+                <h3><i class="fas fa-piggy-bank"></i> Investment Consulting</h3>
+                <p class="service-desc">Our investment consulting service helps you build and manage a diversified investment portfolio that balances risk and return. We take a holistic approach to portfolio construction, considering your financial goals, time horizon, tax situation, and risk tolerance to create a personalized investment strategy that evolves with your changing needs.</p>
+                <div class="service-benefits">
+                    <div class="service-benefit">
+                        <i class="fas fa-check"></i>
+                        <span>Custom portfolio construction and asset allocation</span>
+                    </div>
+                    <div class="service-benefit">
+                        <i class="fas fa-check"></i>
+                        <span>Regular portfolio reviews and rebalancing</span>
+                    </div>
+                    <div class="service-benefit">
+                        <i class="fas fa-check"></i>
+                        <span>Tax-efficient investment strategies</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-img"></div>
+                <h3><i class="fas fa-calendar-alt"></i> Financial Planning</h3>
+                <p class="service-desc">Our comprehensive financial planning service addresses all aspects of your financial life, from retirement planning and wealth accumulation to estate planning and tax optimization. We develop a roadmap that integrates all your financial goals and provides a clear path to achieving long-term financial security and independence.</p>
+                <div class="service-benefits">
+                    <div class="service-benefit">
+                        <i class="fas fa-check"></i>
+                        <span>Retirement planning and income projection</span>
+                    </div>
+                    <div class="service-benefit">
+                        <i class="fas fa-check"></i>
+                        <span>Wealth preservation and transfer strategies</span>
+                    </div>
+                    <div class="service-benefit">
+                        <i class="fas fa-check"></i>
+                        <span>Comprehensive financial goal setting and tracking</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-img"></div>
+                <h3><i class="fas fa-shield-virus"></i> Risk Management</h3>
+                <p class="service-desc">Our risk management service helps you identify, assess, and mitigate financial risks that could impact your wealth or business operations. We develop comprehensive risk management strategies that protect your assets from market volatility, economic downturns, and unexpected life events, ensuring financial stability in all market conditions.</p>
+                <div class="service-benefits">
+                    <div class="service-benefit">
+                        <i class="fas fa-check"></i>
+                        <span>Comprehensive risk assessment and analysis</span>
+                    </div>
+                    <div class="service-benefit">
+                        <i class="fas fa-check"></i>
+                        <span>Hedging strategies for market volatility</span>
+                    </div>
+                    <div class="service-benefit">
+                        <i class="fas fa-check"></i>
+                        <span>Insurance and protection planning</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-img"></div>
+                <h3><i class="fas fa-building"></i> Business Financial Advisory</h3>
+                <p class="service-desc">Our business financial advisory service helps companies optimize their financial performance and achieve strategic growth objectives. We provide expert guidance on financial planning, capital structure, cash flow management, and business valuation, helping you make informed decisions that drive profitability and sustainable growth.</p>
+                <div class="service-benefits">
+                    <div class="service-benefit">
+                        <i class="fas fa-check"></i>
+                        <span>Financial modeling and scenario analysis</span>
+                    </div>
+                    <div class="service-benefit">
+                        <i class="fas fa-check"></i>
+                        <span>Cash flow optimization and working capital management</span>
+                    </div>
+                    <div class="service-benefit">
+                        <i class="fas fa-check"></i>
+                        <span>Strategic planning and growth capital raising</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-img"></div>
+                <h3><i class="fas fa-user-tie"></i> Personal Finance Guidance</h3>
+                <p class="service-desc">Our personal finance guidance service empowers individuals to take control of their financial lives through education and personalized advice. We cover essential personal finance topics including budgeting, debt management, savings strategies, and major purchase planning, helping you build a solid financial foundation for life's milestones.</p>
+                <div class="service-benefits">
+                    <div class="service-benefit">
+                        <i class="fas fa-check"></i>
+                        <span>Personal budgeting and expense optimization</span>
+                    </div>
+                    <div class="service-benefit">
+                        <i class="fas fa-check"></i>
+                        <span>Debt reduction and credit improvement strategies</span>
+                    </div>
+                    <div class="service-benefit">
+                        <i class="fas fa-check"></i>
+                        <span>Major purchase planning (home, education, etc.)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonials">
+        <h2 class="section-title">What Our Clients Say</h2>
+        <p class="section-subtitle">We're proud of the relationships we've built with our clients and the results we've achieved together.</p>
+        
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <p class="testimonial-text">Working with LSMAX has transformed our approach to financial management. Their market analysis helped us identify investment opportunities we would have otherwise missed, and their personalized approach ensured our portfolio aligns perfectly with our long-term goals.</p>
+                <div class="client-info">
+                    <div class="client-avatar"><i class="fas fa-user"></i></div>
+                    <div class="client-details">
+                        <h5>James Richardson</h5>
+                        <p>CEO, TechNova Solutions</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="testimonial-card">
+                <p class="testimonial-text">The financial planning services from LSMAX gave me the confidence to retire five years earlier than planned. Their team took the time to understand my unique situation and created a comprehensive plan that addressed all my concerns and goals.</p>
+                <div class="client-info">
+                    <div class="client-avatar"><i class="fas fa-user"></i></div>
+                    <div class="client-details">
+                        <h5>Sarah Thompson</h5>
+                        <p>Retired Healthcare Executive</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="testimonial-card">
+                <p class="testimonial-text">As a small business owner, I needed clear financial guidance to navigate rapid growth. LSMAX provided invaluable advice on cash flow management and capital structure that helped us scale sustainably while maintaining financial stability.</p>
+                <div class="client-info">
+                    <div class="client-avatar"><i class="fas fa-user"></i></div>
+                    <div class="client-details">
+                        <h5>Michael Patel</h5>
+                        <p>Founder, GreenHorizon Logistics</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Us Section -->
+    <section class="section" id="contact">
+        <h2 class="section-title">Contact LSMAX</h2>
+        <p class="section-subtitle">Ready to take control of your financial future? Get in touch with our team of experts to schedule a complimentary consultation and discover how we can help you achieve your financial goals.</p>
+        
+        <div class="contact-container">
+            <div class="contact-info">
+                <div class="contact-item">
+                    <h3><i class="fas fa-map-marker-alt"></i> Our Address</h3>
+                    <p>45 Marshall Way, Ripon</p>
+                    <p>North Yorkshire, HG4 1EG</p>
+                    <p>United Kingdom</p>
+                </div>
+                
+                <div class="contact-item">
+                    <h3><i class="fas fa-phone"></i> Contact Information</h3>
+                    <p>Phone: +44 7760490385</p>
+                    <p>Email: info@lsmaxfinancial.com</p>
+                    <p>Website: www.lsmaxfinancial.com</p>
+                </div>
+                
+                <div class="contact-item">
+                    <h3><i class="fas fa-clock"></i> Business Hours</h3>
+                    <p>Monday - Friday: 9:00 AM - 6:00 PM GMT</p>
+                    <p>Saturday: By Appointment Only</p>
+                    <p>Sunday: Closed</p>
+                </div>
+            </div>
+            
+            <div class="contact-form">
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" required placeholder="John Doe">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" required placeholder="john@example.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" placeholder="+44 1234 567890">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="service">Service Interested In</label>
+                        <select id="service" class="form-control" style="width: 100%;padding: 1rem;background: var(--black);border: 1px solid rgba(26, 80, 139, 0.3);border-radius: 8px;color: var(--white);font-size: 1rem;outline: none;">
+                            <option value="">Select a Service</option>
+                            <option value="market-analysis">Financial Market Analysis</option>
+                            <option value="investment">Investment Consulting</option>
+                            <option value="planning">Financial Planning</option>
+                            <option value="risk">Risk Management</option>
+                            <option value="business">Business Financial Advisory</option>
+                            <option value="personal">Personal Finance Guidance</option>
+                            <option value="other">Other Services</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Your Message</label>
+                        <textarea id="message" required placeholder="Please describe your financial goals or questions in detail..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">Send Message</button>
+                    <div class="success-message" id="successMsg">Message Submitted Successfully! We will contact you within 24 business hours.</div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-top">
+            <div class="footer-col">
+                <h4>About LSMAX</h4>
+                <p>LSMAX is a leading financial information consulting firm dedicated to providing high-quality, personalized financial advisory services to individuals and businesses worldwide.</p>
+                <p>Our mission is to empower our clients with the financial knowledge and strategies needed to achieve lasting success.</p>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Our Services</h4>
+                <ul>
+                    <li><a href="#services"><i class="fas fa-angle-right"></i> Financial Market Analysis</a></li>
+                    <li><a href="#services"><i class="fas fa-angle-right"></i> Investment Consulting</a></li>
+                    <li><a href="#services"><i class="fas fa-angle-right"></i> Financial Planning</a></li>
+                    <li><a href="#services"><i class="fas fa-angle-right"></i> Risk Management</a></li>
+                    <li><a href="#services"><i class="fas fa-angle-right"></i> Business Financial Advisory</a></li>
+                    <li><a href="#services"><i class="fas fa-angle-right"></i> Personal Finance Guidance</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home"><i class="fas fa-angle-right"></i> Home</a></li>
+                    <li><a href="#about"><i class="fas fa-angle-right"></i> About Us</a></li>
+                    <li><a href="#services"><i class="fas fa-angle-right"></i> Services</a></li>
+                    <li><a href="#testimonials"><i class="fas fa-angle-right"></i> Testimonials</a></li>
+                    <li><a href="#contact"><i class="fas fa-angle-right"></i> Contact Us</a></li>
+                    <li><a href="#"><i class="fas fa-angle-right"></i> Privacy Policy</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Contact Us</h4>
+                <ul>
+                    <li><a href="#"><i class="fas fa-map-marker-alt"></i> 45 Marshall Way, Ripon, HG4 1EG</a></li>
+                    <li><a href="tel:+447760490385"><i class="fas fa-phone"></i> +44 7760490385</a></li>
+                    <li><a href="mailto:info@lsmaxfinancial.com"><i class="fas fa-envelope"></i> info@lsmaxfinancial.com</a></li>
+                    <li><a href="#"><i class="fas fa-clock"></i> Mon-Fri: 9:00 AM - 6:00 PM</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2025 LSMAX Financial Consulting. All Rights Reserved. | Registered in England and Wales | Company Number: 12345678</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('menuBtn');
+        const navLinks = document.getElementById('navLinks');
+        
+        menuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            // Change menu icon
+            const icon = menuBtn.querySelector('i');
+            if (navLinks.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        // Close menu when clicking link (mobile)
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                const icon = menuBtn.querySelector('i');
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            });
+        });
+
+        // Contact Form Submission
+        const contactForm = document.getElementById('contactForm');
+        const successMsg = document.getElementById('successMsg');
+        
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            successMsg.style.display = 'block';
+            contactForm.reset();
+            
+            // Hide success message after 5 seconds
+            setTimeout(() => {
+                successMsg.style.display = 'none';
+            }, 5000);
+        });
+
+        // Smooth scroll for all anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Add scroll animation for elements
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.offsetHeight;
+                const scrollY = window.scrollY;
+                
+                if (scrollY > sectionTop - window.innerHeight + 200) {
+                    section.style.opacity = '1';
+                    section.style.transform = 'translateY(0)';
+                }
+            });
+        });
+
+        // Initialize section animations
+        document.querySelectorAll('.section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(20px)';
+            section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        });
+
+        // Trigger initial scroll check
+        window.dispatchEvent(new Event('scroll'));
+    </script>
+</body>
+</html>
