@@ -13,21 +13,21 @@
             scroll-behavior: smooth;
         }
 
-        /* 调整配色为深蓝、灰、白搭配 */
+        /* 调整配色为温暖黄色系 */
         :root {
-            --black: #12192c; /* 深蓝黑色 */
-            --deep-blue: #0f3460; /* 主深蓝 */
-            --mid-blue: #1a508b; /* 中深蓝 */
-            --gradient: linear-gradient(135deg, #0f3460 0%, #1a508b 50%, #12192c 100%); /* 深蓝渐变 */
+            --black: #2d2417; /* 深棕黑色（文字主色） */
+            --deep-yellow: #f5b82e; /* 主深黄 */
+            --mid-yellow: #f9d166; /* 中黄 */
+            --gradient: linear-gradient(135deg, #f5b82e 0%, #f9d166 50%, #2d2417 100%); /* 黄色渐变 */
             --white: #ffffff;
-            --light-gray: #e6e9ed; /* 浅灰 */
-            --mid-gray: #95a5a6; /* 中灰 */
-            --dark-gray: #2c3e50; /* 深灰 */
+            --light-gray: #f8f5f0; /* 浅米白 */
+            --mid-gray: #7a6b54; /* 中棕灰 */
+            --dark-gray: #e9e0d0; /* 深米色 */
         }
 
         body {
-            background-color: var(--black);
-            color: var(--white);
+            background-color: var(--light-gray); /* 浅米白背景 */
+            color: var(--black);
             overflow-x: hidden;
         }
 
@@ -36,11 +36,11 @@
             position: fixed;
             top: 0;
             width: 100%;
-            background: rgba(18, 25, 44, 0.95);
+            background: rgba(248, 245, 240, 0.95);
             backdrop-filter: blur(10px);
             z-index: 1000;
             padding: 1rem 2rem;
-            border-bottom: 1px solid rgba(26, 80, 139, 0.3);
+            border-bottom: 1px solid rgba(245, 184, 46, 0.3);
         }
 
         .nav-container {
@@ -67,7 +67,7 @@
         }
 
         .nav-links a {
-            color: var(--light-gray);
+            color: var(--black);
             text-decoration: none;
             font-size: 1rem;
             font-weight: 500;
@@ -84,7 +84,7 @@
         .mobile-menu-btn {
             display: none;
             font-size: 1.8rem;
-            color: var(--white);
+            color: var(--black);
             background: none;
             border: none;
             cursor: pointer;
@@ -97,7 +97,7 @@
             align-items: center;
             justify-content: center;
             padding: 8rem 2rem 4rem;
-            background: radial-gradient(circle at center, rgba(15, 52, 96, 0.3) 0%, var(--black) 70%);
+            background: radial-gradient(circle at center, rgba(245, 184, 46, 0.1) 0%, var(--light-gray) 70%);
             text-align: center;
         }
 
@@ -117,7 +117,7 @@
 
         .hero p {
             font-size: 1.3rem;
-            color: var(--light-gray);
+            color: var(--black);
             margin-bottom: 2.5rem;
             line-height: 1.8;
             max-width: 900px;
@@ -137,13 +137,13 @@
             background: var(--dark-gray);
             padding: 1.5rem 2rem;
             border-radius: 8px;
-            border-left: 4px solid var(--mid-blue);
+            border-left: 4px solid var(--mid-yellow);
             min-width: 250px;
             text-align: left;
         }
 
         .hero-highlight h4 {
-            color: var(--white);
+            color: var(--black);
             font-size: 1.1rem;
             margin-bottom: 0.5rem;
         }
@@ -160,7 +160,7 @@
             height: 450px;
             object-fit: cover;
             border-radius: 12px;
-            box-shadow: 0 15px 40px rgba(26, 80, 139, 0.4);
+            box-shadow: 0 15px 40px rgba(245, 184, 46, 0.2);
             margin: 2rem auto;
             background: url('https://drive.google.com/file/d/1yn_q_bQ6W7OROSf-AVuGZDvDw0TGj4as/view?usp=drive_link') center/cover no-repeat;
         }
@@ -207,7 +207,7 @@
         .about-text p {
             font-size: 1.15rem;
             line-height: 1.8;
-            color: var(--light-gray);
+            color: var(--black);
             margin-bottom: 2rem;
         }
 
@@ -227,14 +227,14 @@
 
         .about-feature i {
             font-size: 1.8rem;
-            color: var(--mid-blue);
+            color: var(--mid-yellow);
             margin-bottom: 1rem;
         }
 
         .about-feature h4 {
             font-size: 1.1rem;
             margin-bottom: 0.5rem;
-            color: var(--white);
+            color: var(--black);
         }
 
         .about-feature p {
@@ -249,7 +249,7 @@
             height: 500px;
             border-radius: 12px;
             background: url('https://drive.google.com/file/d/1yn_q_bQ6W7OROSf-AVuGZDvDw0TGj4as/view?usp=drive_link') center/cover no-repeat;
-            box-shadow: 0 15px 40px rgba(26, 80, 139, 0.4);
+            box-shadow: 0 15px 40px rgba(245, 184, 46, 0.2);
         }
 
         /* Services Grid */
@@ -263,7 +263,7 @@
             background: var(--dark-gray);
             padding: 3rem;
             border-radius: 12px;
-            border: 1px solid rgba(26, 80, 139, 0.2);
+            border: 1px solid rgba(245, 184, 46, 0.2);
             transition: transform 0.3s ease, box-shadow 0.3s ease;
             display: flex;
             flex-direction: column;
@@ -271,26 +271,26 @@
 
         .service-card:hover {
             transform: translateY(-10px);
-            box-shadow: 0 15px 40px rgba(26, 80, 139, 0.3);
-            border-color: var(--mid-blue);
+            box-shadow: 0 15px 40px rgba(245, 184, 46, 0.15);
+            border-color: var(--mid-yellow);
         }
 
         .service-card h3 {
             font-size: 1.6rem;
             margin-bottom: 1.2rem;
-            color: var(--white);
+            color: var(--black);
             display: flex;
             align-items: center;
             gap: 0.8rem;
         }
 
         .service-card h3 i {
-            color: var(--mid-blue);
+            color: var(--mid-yellow);
             font-size: 1.8rem;
         }
 
         .service-card .service-desc {
-            color: var(--light-gray);
+            color: var(--black);
             line-height: 1.8;
             margin-bottom: 1.5rem;
             flex: 1;
@@ -309,7 +309,7 @@
         }
 
         .service-card .service-benefit i {
-            color: var(--mid-blue);
+            color: var(--mid-yellow);
             margin-top: 0.3rem;
             font-size: 0.9rem;
         }
@@ -339,15 +339,15 @@
         }
 
         .testimonial-card {
-            background: var(--black);
+            background: var(--light-gray);
             padding: 2rem;
             border-radius: 8px;
-            border-left: 3px solid var(--mid-blue);
+            border-left: 3px solid var(--mid-yellow);
         }
 
         .testimonial-card .testimonial-text {
             font-style: italic;
-            color: var(--light-gray);
+            color: var(--black);
             line-height: 1.8;
             margin-bottom: 1.5rem;
             position: relative;
@@ -360,7 +360,7 @@
             left: 0;
             top: 0;
             font-size: 2rem;
-            color: var(--mid-blue);
+            color: var(--mid-yellow);
             opacity: 0.5;
         }
 
@@ -374,7 +374,7 @@
             width: 60px;
             height: 60px;
             border-radius: 50%;
-            background: var(--mid-blue);
+            background: var(--mid-yellow);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -384,7 +384,7 @@
 
         .testimonial-card .client-details h5 {
             font-size: 1.1rem;
-            color: var(--white);
+            color: var(--black);
             margin-bottom: 0.2rem;
         }
 
@@ -410,24 +410,24 @@
             background: var(--dark-gray);
             padding: 1.8rem;
             border-radius: 8px;
-            border-left: 4px solid var(--mid-blue);
+            border-left: 4px solid var(--mid-yellow);
         }
 
         .contact-item h3 {
             font-size: 1.4rem;
             margin-bottom: 0.8rem;
-            color: var(--white);
+            color: var(--black);
             display: flex;
             align-items: center;
             gap: 0.8rem;
         }
 
         .contact-item h3 i {
-            color: var(--mid-blue);
+            color: var(--mid-yellow);
         }
 
         .contact-item p {
-            color: var(--light-gray);
+            color: var(--black);
             font-size: 1.1rem;
             line-height: 1.6;
         }
@@ -438,7 +438,7 @@
             background: var(--dark-gray);
             padding: 3rem;
             border-radius: 12px;
-            border: 1px solid rgba(26, 80, 139, 0.2);
+            border: 1px solid rgba(245, 184, 46, 0.2);
         }
 
         .form-group {
@@ -448,7 +448,7 @@
         .form-group label {
             display: block;
             margin-bottom: 0.8rem;
-            color: var(--light-gray);
+            color: var(--black);
             font-weight: 500;
         }
 
@@ -456,10 +456,10 @@
         .form-group textarea {
             width: 100%;
             padding: 1.1rem;
-            background: var(--black);
-            border: 1px solid rgba(26, 80, 139, 0.3);
+            background: var(--light-gray);
+            border: 1px solid rgba(245, 184, 46, 0.3);
             border-radius: 8px;
-            color: var(--white);
+            color: var(--black);
             font-size: 1rem;
             outline: none;
             transition: border 0.3s ease;
@@ -467,8 +467,8 @@
 
         .form-group input:focus,
         .form-group textarea:focus {
-            border-color: var(--mid-blue);
-            box-shadow: 0 0 0 2px rgba(26, 80, 139, 0.2);
+            border-color: var(--mid-yellow);
+            box-shadow: 0 0 0 2px rgba(245, 184, 46, 0.1);
         }
 
         .form-group textarea {
@@ -491,7 +491,7 @@
 
         .submit-btn:hover {
             transform: scale(1.02);
-            box-shadow: 0 5px 15px rgba(26, 80, 139, 0.3);
+            box-shadow: 0 5px 15px rgba(245, 184, 46, 0.2);
         }
 
         /* Footer */
@@ -499,7 +499,7 @@
             background: var(--dark-gray);
             padding: 4rem 2rem 2rem;
             text-align: center;
-            border-top: 1px solid rgba(26, 80, 139, 0.3);
+            border-top: 1px solid rgba(245, 184, 46, 0.3);
         }
 
         .footer-top {
@@ -519,7 +519,7 @@
 
         .footer-col h4 {
             font-size: 1.3rem;
-            color: var(--white);
+            color: var(--black);
             margin-bottom: 1.5rem;
             position: relative;
             padding-bottom: 0.8rem;
@@ -532,7 +532,7 @@
             bottom: 0;
             width: 50px;
             height: 2px;
-            background: var(--mid-blue);
+            background: var(--mid-yellow);
         }
 
         .footer-col p {
@@ -559,11 +559,11 @@
         }
 
         .footer-col ul li a i {
-            color: var(--mid-blue);
+            color: var(--mid-yellow);
         }
 
         .footer-col ul li a:hover {
-            color: var(--white);
+            color: var(--black);
             padding-left: 0.5rem;
         }
 
@@ -571,7 +571,7 @@
             max-width: 1400px;
             margin: 0 auto;
             padding-top: 2rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            border-top: 1px solid rgba(45, 36, 23, 0.1);
             color: var(--mid-gray);
             font-size: 0.95rem;
         }
@@ -579,13 +579,13 @@
         /* Success Message */
         .success-message {
             display: none;
-            background: var(--deep-blue);
-            color: white;
+            background: var(--deep-yellow);
+            color: var(--black);
             padding: 1.2rem;
             border-radius: 8px;
             text-align: center;
             margin-top: 1rem;
-            border-left: 4px solid var(--white);
+            border-left: 4px solid var(--black);
         }
 
         /* Mobile Responsiveness */
@@ -595,7 +595,7 @@
                 top: 70px;
                 left: -100%;
                 flex-direction: column;
-                background: rgba(18, 25, 44, 0.98);
+                background: rgba(248, 245, 240, 0.98);
                 width: 100%;
                 height: calc(100vh - 70px);
                 padding: 2rem;
@@ -957,7 +957,7 @@
                     
                     <div class="form-group">
                         <label for="service">Service Interested In</label>
-                        <select id="service" class="form-control" style="width: 100%;padding: 1rem;background: var(--black);border: 1px solid rgba(26, 80, 139, 0.3);border-radius: 8px;color: var(--white);font-size: 1rem;outline: none;">
+                        <select id="service" class="form-control" style="width: 100%;padding: 1rem;background: var(--light-gray);border: 1px solid rgba(245, 184, 46, 0.3);border-radius: 8px;color: var(--black);font-size: 1rem;outline: none;">
                             <option value="">Select a Service</option>
                             <option value="market-analysis">Financial Market Analysis</option>
                             <option value="investment">Investment Consulting</option>
@@ -987,134 +987,52 @@
             <div class="footer-col">
                 <h4>About LSMAX</h4>
                 <p>LSMAX is a leading financial information consulting firm dedicated to providing high-quality, personalized financial advisory services to individuals and businesses worldwide.</p>
-                <p>Our mission is to empower our clients with the financial knowledge and strategies needed to achieve lasting success.</p>
-            </div>
-            
-            <div class="footer-col">
-                <h4>Our Services</h4>
-                <ul>
-                    <li><a href="#services"><i class="fas fa-angle-right"></i> Financial Market Analysis</a></li>
-                    <li><a href="#services"><i class="fas fa-angle-right"></i> Investment Consulting</a></li>
-                    <li><a href="#services"><i class="fas fa-angle-right"></i> Financial Planning</a></li>
-                    <li><a href="#services"><i class="fas fa-angle-right"></i> Risk Management</a></li>
-                    <li><a href="#services"><i class="fas fa-angle-right"></i> Business Financial Advisory</a></li>
-                    <li><a href="#services"><i class="fas fa-angle-right"></i> Personal Finance Guidance</a></li>
-                </ul>
-            </div>
-            
-            <div class="footer-col">
-                <h4>Quick Links</h4>
-                <ul>
-                    <li><a href="#home"><i class="fas fa-angle-right"></i> Home</a></li>
-                    <li><a href="#about"><i class="fas fa-angle-right"></i> About Us</a></li>
-                    <li><a href="#services"><i class="fas fa-angle-right"></i> Services</a></li>
-                    <li><a href="#testimonials"><i class="fas fa-angle-right"></i> Testimonials</a></li>
-                    <li><a href="#contact"><i class="fas fa-angle-right"></i> Contact Us</a></li>
-                    <li><a href="#"><i class="fas fa-angle-right"></i> Privacy Policy</a></li>
-                </ul>
-            </div>
-            
-            <div class="footer-col">
-                <h4>Contact Us</h4>
-                <ul>
-                    <li><a href="#"><i class="fas fa-map-marker-alt"></i> 45 Marshall Way, Ripon, HG4 1EG</a></li>
-                    <li><a href="tel:+447760490385"><i class="fas fa-phone"></i> +44 7760490385</a></li>
-                    <li><a href="mailto:info@lsmaxfinancial.com"><i class="fas fa-envelope"></i> info@lsmaxfinancial.com</a></li>
-                    <li><a href="#"><i class="fas fa-clock"></i> Mon-Fri: 9:00 AM - 6:00 PM</a></li>
-                </ul>
             </div>
         </div>
-        
         <div class="footer-bottom">
-            <p>&copy; 2025 LSMAX Financial Consulting. All Rights Reserved. | Registered in England and Wales | Company Number: 12345678</p>
+            <p>&copy; 2024 LSMAX Financial Consulting. All rights reserved.</p>
         </div>
     </footer>
 
     <script>
-        // Mobile Menu Toggle
+        // 移动端菜单切换
         const menuBtn = document.getElementById('menuBtn');
         const navLinks = document.getElementById('navLinks');
         
         menuBtn.addEventListener('click', () => {
             navLinks.classList.toggle('active');
-            // Change menu icon
+            // 切换菜单图标
             const icon = menuBtn.querySelector('i');
-            if (navLinks.classList.contains('active')) {
-                icon.classList.remove('fa-bars');
-                icon.classList.add('fa-times');
-            } else {
-                icon.classList.remove('fa-times');
-                icon.classList.add('fa-bars');
-            }
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
         });
 
-        // Close menu when clicking link (mobile)
-        document.querySelectorAll('.nav-links a').forEach(link => {
-            link.addEventListener('click', () => {
-                navLinks.classList.remove('active');
-                const icon = menuBtn.querySelector('i');
-                icon.classList.remove('fa-times');
-                icon.classList.add('fa-bars');
-            });
-        });
-
-        // Contact Form Submission
+        // 表单提交处理
         const contactForm = document.getElementById('contactForm');
         const successMsg = document.getElementById('successMsg');
         
         contactForm.addEventListener('submit', (e) => {
             e.preventDefault();
+            // 模拟表单提交
             successMsg.style.display = 'block';
             contactForm.reset();
-            
-            // Hide success message after 5 seconds
+            // 3秒后隐藏成功提示
             setTimeout(() => {
                 successMsg.style.display = 'none';
-            }, 5000);
+            }, 3000);
         });
 
-        // Smooth scroll for all anchor links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                
-                const targetId = this.getAttribute('href');
-                if (targetId === '#') return;
-                
-                const targetElement = document.querySelector(targetId);
-                if (targetElement) {
-                    window.scrollTo({
-                        top: targetElement.offsetTop - 80,
-                        behavior: 'smooth'
-                    });
-                }
-            });
-        });
-
-        // Add scroll animation for elements
+        // 滚动时导航栏样式调整
         window.addEventListener('scroll', () => {
-            const sections = document.querySelectorAll('.section');
-            sections.forEach(section => {
-                const sectionTop = section.offsetTop;
-                const sectionHeight = section.offsetHeight;
-                const scrollY = window.scrollY;
-                
-                if (scrollY > sectionTop - window.innerHeight + 200) {
-                    section.style.opacity = '1';
-                    section.style.transform = 'translateY(0)';
-                }
-            });
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.style.background = 'rgba(248, 245, 240, 0.98)';
+                header.style.borderBottom = '1px solid rgba(245, 184, 46, 0.5)';
+            } else {
+                header.style.background = 'rgba(248, 245, 240, 0.95)';
+                header.style.borderBottom = '1px solid rgba(245, 184, 46, 0.3)';
+            }
         });
-
-        // Initialize section animations
-        document.querySelectorAll('.section').forEach(section => {
-            section.style.opacity = '0';
-            section.style.transform = 'translateY(20px)';
-            section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-        });
-
-        // Trigger initial scroll check
-        window.dispatchEvent(new Event('scroll'));
     </script>
 </body>
 </html>
